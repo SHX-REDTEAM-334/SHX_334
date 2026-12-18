@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ustoz Shohrux | SHX_RedTeam</title>
+<meta name="author" content="SHX">
+<meta name="description" content="Shohrux Hudoynazarov (SHX): Najot Ta'lim ustozi, Red Team yo'lidagi kiberxavfsizlik talabasi. Telegram: @the_cyberlab">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ustoz Shohrux | SHX_RedTeam">
+<meta property="og:description" content="Ustoz. Kiberxavfsizlik. Red Team yo'lida. Interaktiv slayd.">
+<meta property="og:image" content="https://shx-redteam-334.github.io/ustoz-shohrux/preview.png?v=2">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--h:150;--px:0;--py:0;--bg:#02040a;--glass:rgba(8,14,26,.72);--ink:#eafff5;--mut:#8aa9ba;--line:rgba(140,210,230,.16);
+--acc:hsl(var(--h) 100% 58%);--acc2:hsl(calc(var(--h) + 60) 100% 64%);--glow:hsl(var(--h) 100% 55% / .2);--soft:hsl(var(--h) 100% 55% / .12);--dark:#02100a;
+--head:"Orbitron",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--mono);overflow:hidden;-webkit-tap-highlight-color:transparent}
+body.fine,body.fine *{cursor:none!important}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.spot{position:fixed;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,50%),var(--glow),transparent 65%);transition:background .1s}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
+button,a{font-family:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.c-dot,.c-ring{position:fixed;left:0;top:0;z-index:70;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
+.c-dot{width:8px;height:8px;margin:-4px;background:#fff;box-shadow:0 0 14px var(--acc),0 0 30px var(--acc)}
+.c-ring{width:38px;height:38px;margin:-19px;border:1.5px solid var(--acc);transition:opacity .3s,width .25s,height .25s,margin .25s,background .25s}
+.c-ring.big{width:66px;height:66px;margin:-33px;background:var(--soft)}
+.c-ring.dn{width:24px;height:24px;margin:-12px}
+body.fine .c-dot,body.fine .c-ring{opacity:1}
+.deck{position:fixed;inset:0;padding-top:env(safe-area-inset-top,0px)}
+.slide{position:absolute;inset:0 0 76px;display:flex;opacity:0;visibility:hidden;transform:translateX(60px) scale(.97);filter:blur(8px);transition:opacity .55s,transform .55s,filter .55s,visibility 0s .55s;overflow-y:auto;overscroll-behavior:contain}
+.slide.on{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:0s}
+.slide.past{transform:translateX(-60px) scale(.97)}
+.sc{margin:auto;width:100%;max-width:1060px;padding:56px max(20px,env(safe-area-inset-left,0px)) 22px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.22em;color:var(--acc);margin:0 0 10px}
+.tag b{color:var(--mut);font-weight:400}
+h1,h2{font-family:var(--head);margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,4.6vw,44px);line-height:1.2;margin-bottom:18px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc));background-size:200% 100%;animation:flow 5s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes flow{to{background-position:200% 0}}
+.slide.on .rv{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d,0)*.09s + .15s)}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.card{position:relative;min-width:0;padding:20px 22px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),var(--glass);backdrop-filter:blur(8px);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .3s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),var(--acc),transparent 70%),linear-gradient(var(--line),var(--line));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.card:hover{box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 40px var(--soft)}
+.card:hover::before{opacity:1}
+.pop{transform:translateZ(34px)}
+.card h3{font:800 13px var(--head);letter-spacing:.1em;color:var(--acc);margin:0 0 10px}
+.card p{margin:0;color:#cfe4ec}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.big{font:900 clamp(20px,3.4vw,34px)/1.35 var(--head);margin:0 0 18px;text-wrap:balance}
+.big em{font-style:normal;color:var(--acc);text-shadow:0 0 22px var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 13px;font-size:13px;color:#d6ecf3;background:rgba(255,255,255,.03);transition:transform .15s,border-color .2s,background .2s,color .2s,box-shadow .2s}
+.chip:hover{border-color:var(--acc);background:var(--acc);color:var(--dark);transform:translateY(-3px) scale(1.06);box-shadow:0 8px 20px var(--soft)}
+.chip.hot{background:var(--acc);border-color:var(--acc);color:var(--dark);font-weight:700}
+.cover{display:flex;gap:40px 120px;align-items:center;flex-wrap:wrap;justify-content:center}
+.cover .t{flex:1 1 380px;min-width:0}
+.hexw{flex:none;width:230px;height:255px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:conic-gradient(from var(--ang,0deg),var(--acc),var(--acc2),var(--acc));animation:spin 6s linear infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.hexw>div{width:220px;height:245px;clip-path:inherit;background:radial-gradient(circle at 50% 35%,#0b1d17,var(--bg));display:grid;place-items:center;font:900 64px var(--head);color:var(--acc);text-shadow:0 0 30px var(--acc);overflow:hidden}
+.hexw img{width:100%;height:100%;object-fit:cover}
+.nm{margin:0;font:900 clamp(30px,7.4vw,70px)/1.08 var(--head);letter-spacing:.02em}
+.nm .w{display:inline-block;white-space:nowrap}
+.nm i{display:inline-block;font-style:normal;--k:0;transform:translateY(calc(var(--k)*-16px)) scale(calc(1 + var(--k)*.28));color:hsl(var(--h) 100% calc(96% - var(--k)*38%));text-shadow:0 0 calc(var(--k)*34px) var(--acc);will-change:transform}
+.sub{font:800 clamp(14px,2.4vw,22px) var(--head);color:var(--acc);letter-spacing:.14em;margin:10px 0 16px}
+.term{margin:16px 0 0;color:var(--acc);font-size:14px;min-height:1.7em;overflow-wrap:anywhere}
+.term::after{content:"\258c";animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.hint{margin:22px 0 0;font-size:12px;color:var(--mut);letter-spacing:.1em}
+.hint kbd{border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--acc)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:34px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 16px var(--acc);transform-origin:left}
+.slide.on .tl::before{animation:grow 1.2s .3s ease-out backwards}
+@keyframes grow{from{transform:scaleX(0)}}
+.tl .card::marker{content:""}
+.tl .dot{position:absolute;left:22px;top:-30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc);box-shadow:0 0 16px var(--acc);transform:translateZ(40px)}
+.tl .when{font:800 12px var(--head);letter-spacing:.12em;color:var(--acc2);margin:0 0 8px}
+.tl h3{color:#fff;font-size:15px}
+.goal{text-align:center}
+.goal .ico{font:900 40px var(--head);color:var(--acc);text-shadow:0 0 24px var(--acc);margin:0 0 6px}
+.goal h3{font-size:16px}
+.num{font:900 clamp(34px,5vw,56px)/1.1 var(--head);color:var(--acc);font-variant-numeric:tabular-nums;text-shadow:0 0 18px var(--soft)}
+.stat{text-align:center}
+.stat span{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+ul.k{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.k li{display:flex;gap:10px}
+ul.k li::before{content:">";color:var(--acc);font-weight:700}
+.plat h3{font-size:16px;color:#fff}
+.plat small{display:block;color:var(--acc);font-size:12px;letter-spacing:.1em;margin-bottom:8px}
+.free{margin-top:16px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px;padding:12px}
+.free b{color:var(--acc)}
+.tty{margin:0;padding:16px 18px;min-height:230px;background:#010806;border:1px solid var(--line);border-radius:14px;font:13px/1.8 var(--mono);color:#b9ffd6;white-space:pre-wrap;overflow-wrap:anywhere}
+.tty::after{content:"\258c";animation:blink 1s infinite}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:18px;overflow:hidden;font:800 13px var(--head);letter-spacing:.1em;padding:15px 26px;border-radius:14px;border:0;background:linear-gradient(90deg,var(--acc),var(--acc2));color:var(--dark);text-decoration:none;transition:filter .2s,box-shadow .2s}
+.btn:hover{filter:brightness(1.15);box-shadow:0 12px 36px var(--soft)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:rgba(255,255,255,.55);transform:skewX(-20deg);animation:shine 2.2s infinite}
+@keyframes shine{60%,100%{left:130%}}
+.contact{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;text-decoration:none;color:var(--ink);padding:24px 26px}
+.contact b{display:block;font:900 clamp(18px,3vw,28px) var(--head);color:#fff;overflow-wrap:anywhere}
+.contact small{display:block;color:var(--acc);font-size:12px;letter-spacing:.14em;margin-bottom:6px}
+.contact .go{font:800 13px var(--head);color:var(--acc);letter-spacing:.1em}
+.mag{display:inline-block;transition:transform .25s ease-out}
+.sign{margin-top:26px;font-size:12px;letter-spacing:.22em;color:var(--mut);text-align:center}
+.sign b{color:var(--acc);font-family:var(--head)}
+.mark{position:fixed;right:-1vw;bottom:56px;font:900 22vw/1 var(--head);color:transparent;-webkit-text-stroke:1px var(--soft);pointer-events:none;user-select:none;transition:transform .2s}
+.nav{position:fixed;left:0;right:0;bottom:0;height:calc(76px + env(safe-area-inset-bottom,0px));padding:0 max(16px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(0deg,#02040a 45%,transparent);z-index:20}
+.nb{width:48px;height:48px;border-radius:15px;border:1px solid var(--line);background:var(--glass);color:var(--acc);font-size:20px;transition:border-color .2s,box-shadow .2s}
+.nb:hover:not(:disabled){border-color:var(--acc);box-shadow:0 0 20px var(--soft)}
+.nb:disabled{opacity:.25}
+.dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--line);transition:all .35s}
+.dots button:hover{background:var(--acc2);transform:scale(1.5)}
+.dots button.on{width:32px;border-radius:6px;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.ctr{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));font-size:12px;color:var(--mut);z-index:20}
+.ctr b{color:var(--acc)}
+.bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 14px var(--acc);z-index:25;transition:width .6s}
+
+.hint kbd{border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--acc)}
+.hint{font-size:12px;color:var(--mut);letter-spacing:.06em}
+@keyframes spin2{to{transform:rotate(360deg)}}
+@property --a{syntax:"<angle>";inherits:true;initial-value:0deg}
+@keyframes orb{to{--a:360deg}}
+.orbitw{position:relative;flex:none;width:230px;height:255px;--R:170px}
+.orbit{position:absolute;inset:0;animation:orb 24s linear infinite;pointer-events:none}
+.orbit::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--R)*2);height:calc(var(--R)*1.8);transform:translate(-50%,-50%);border:1px dashed var(--line);border-radius:50%}
+.sat{position:absolute;pointer-events:auto;left:calc(50% + cos(var(--a) + var(--o))*var(--R));top:calc(50% + sin(var(--a) + var(--o))*var(--R)*.9);transform:translate(-50%,-50%);opacity:calc(.62 + (sin(var(--a) + var(--o)) + 1)*.19);background:var(--glass);transition:none;font-weight:700}
+.sat.chip:hover{transform:translate(-50%,-50%) scale(1.18)}
+.cam{display:block;width:100%;max-width:170px;margin:2px 0 12px;color:var(--acc2);filter:drop-shadow(0 0 12px var(--soft))}
+.cam .reel{transform-box:fill-box;animation:spin2 3s linear infinite}
+.cam .rec{fill:#ff3b5c;stroke:none;animation:blink 1s infinite}
+.cam .iris{animation:blink 2.4s infinite}
+.certs{margin-top:16px}
+.certrow{display:flex;flex-wrap:wrap;gap:12px}
+.cert{position:relative;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(115deg,rgba(255,255,255,.04),rgba(255,255,255,.01));overflow:hidden;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.cert::before{content:"";position:absolute;inset:0;background:conic-gradient(from 90deg at var(--mx,50%) var(--my,50%),transparent,var(--glow),hsl(calc(var(--h) + 120) 100% 60% / .25),transparent 60%);opacity:.5;mix-blend-mode:screen;pointer-events:none}
+.cert svg{flex:none;width:30px;height:30px;color:var(--acc2);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cert b{display:block;font:800 14px var(--head);color:#fff;letter-spacing:.04em}
+.cert small{display:block;color:var(--mut);font-size:11.5px}
+.big2{font:900 clamp(20px,3vw,30px)/1.3 var(--head);margin:6px 0 12px}
+.big2 em{font-style:normal;color:var(--acc);text-shadow:0 0 20px var(--acc)}
+.okb{color:var(--acc)}
+.badge{position:relative;width:96px;height:96px;margin:0 0 14px}
+.badge::before,.badge::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);animation:wave2 2.4s ease-out infinite}
+.badge::after{animation-delay:1.2s}
+@keyframes wave2{from{transform:scale(.8);opacity:.9}to{transform:scale(1.8);opacity:0}}
+.badge svg{position:relative;width:100%;height:100%;fill:var(--soft);stroke:var(--acc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px var(--acc))}
+.slide.on .badge path{stroke-dasharray:90;animation:draw2 .9s .6s ease-out backwards}
+@keyframes draw2{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}
+.path{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.path span{border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:12.5px;color:var(--mut)}
+.path span:not(:last-child)::after{content:" →";color:var(--acc)}
+.path .fin{background:var(--acc);border-color:var(--acc);color:var(--dark);font-weight:700}
+.tiles{align-content:stretch}
+.tile{display:flex}
+.tile .pop{width:100%}
+.tile p{font-size:13px}
+.glyph{font:900 clamp(34px,5vw,52px)/1 var(--head);color:var(--acc);text-shadow:0 0 24px var(--acc);margin:0 0 8px}
+.tile h3{margin-bottom:4px}
+.snip{margin:12px 0 0;padding:9px 11px;min-height:3.4em;background:#010806;border:1px solid var(--line);border-radius:10px;font:12px/1.6 var(--mono);color:#b9ffd6;white-space:pre-wrap;overflow-wrap:anywhere}
+.tools{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));display:flex;gap:8px;z-index:20}
+.tools button{background:var(--glass);border:1px solid var(--line);color:var(--acc);border-radius:99px;padding:6px 14px;font-size:11.5px;letter-spacing:.06em;transition:border-color .2s,box-shadow .2s,transform .15s}
+.tools button:hover{border-color:var(--acc);box-shadow:0 0 18px var(--soft);transform:translateY(-1px)}
+.sweep{position:fixed;left:0;right:0;top:0;height:3px;z-index:27;pointer-events:none;background:linear-gradient(90deg,transparent,var(--acc),#fff,var(--acc2),transparent);box-shadow:0 0 30px var(--acc),0 0 60px var(--acc);animation:sw .6s ease-in forwards}
+@keyframes sw{to{transform:translateY(100vh);opacity:0}}
+#boot{position:fixed;inset:0;z-index:60;background:#010503;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding:0 max(24px,8vw);color:#7dffb4;transition:opacity .5s,visibility 0s .5s}
+#boot.off{opacity:0;visibility:hidden;pointer-events:none}
+#bootlog{margin:0;font:14px/1.9 var(--mono);white-space:pre-wrap;min-height:9.5em;overflow-wrap:anywhere}
+.bbar{width:min(420px,100%);height:6px;border-radius:9px;background:rgba(125,255,180,.15);overflow:hidden}
+.bbar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#2bff88,#22e4ff);box-shadow:0 0 14px #2bff88}
+#boot small{color:var(--mut);font-size:11.5px;letter-spacing:.1em}
+#tov{position:fixed;inset:0;z-index:50;background:rgba(1,4,8,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+#tov[hidden]{display:none}
+.twin{width:min(760px,100%);height:min(480px,80vh);display:flex;flex-direction:column;background:#010806;border:1px solid var(--acc);border-radius:16px;box-shadow:0 0 60px var(--soft),0 30px 80px rgba(0,0,0,.6);overflow:hidden;animation:zoom2 .25s ease-out}
+@keyframes zoom2{from{transform:scale(.92);opacity:0}}
+.tbar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut);background:rgba(43,255,136,.06)}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#ff4d6a}.tbar i:nth-child(2){background:#ffd23f}.tbar i:nth-child(3){background:#2bff88}
+.tbar span{flex:1;margin-left:6px}
+.tbar button{background:none;border:0;color:var(--mut);font-size:22px;line-height:1}
+.tout{flex:1;overflow-y:auto;padding:14px 16px;font:13px/1.7 var(--mono);color:#b9ffd6}
+.tout div{white-space:pre-wrap;overflow-wrap:anywhere}
+.tout .cmd{color:#fff}.tout .err{color:#ff6b86}.tout .hi{color:var(--acc)}
+.tin{display:flex;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font:13px var(--mono);color:var(--acc)}
+.tin span{flex:none}
+.tin input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font:inherit}
+@media (max-width:600px){.cover{gap:30px}.orbitw{width:170px;height:189px;--R:122px}.sat{font-size:11px;padding:2px 9px}.tools button{padding:5px 10px}.tools #sbtn{display:none}.hint{display:block;font-size:11px}}
+@media (max-width:860px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:minmax(0,1fr);padding:0 0 0 34px;gap:14px}.tl::before{left:12px;right:auto;top:0;bottom:0;width:2px;height:auto}.tl .dot{left:-31px;top:24px}}
+@media (max-width:600px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.hexw{width:170px;height:189px}.hexw>div{width:162px;height:181px;font-size:44px}.dots{gap:6px}.dots button{width:7px;height:7px}.dots button.on{width:20px}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.slide{filter:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<div class="mark" id="mark" aria-hidden="true">SHX</div>
+<div class="bar" id="bar"></div>
+<div class="ctr"><b id="cur">1</b> / <span id="tot"></span></div>
+<div class="tools"><button id="tbtn" aria-label="Terminalni ochish">&gt;_ TERMINAL</button><button id="sbtn" aria-label="Ovozni yoqish yoki o'chirish"></button></div>
+<div id="tov" hidden><div class="twin" role="dialog" aria-label="Terminal"><div class="tbar"><i></i><i></i><i></i><span>SHX@RedTeam:~</span><button id="tx" aria-label="Yopish">&times;</button></div><div class="tout" id="tout" role="log"></div><label class="tin"><span>SHX@RedTeam:~$</span><input id="tcmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buyruq"></label></div></div>
+<div id="boot"><pre id="bootlog"></pre><div class="bbar"><b id="bb"></b></div><small>o'tkazish uchun bosing</small></div>
+<div class="c-ring" id="ring"></div><div class="c-dot" id="dot"></div>
+
+<main class="deck" id="deck">
+
+<section class="slide" data-h="150" data-t="Bosh"><div class="sc"><div class="cover">
+ <div data-par="26" class="rv orbitw"><div class="hexw tilt" data-tilt="14"><div id="photo">SHX</div></div><div class="orbit" aria-hidden="true"><span class="sat chip" style="--o:0deg">C</span><span class="sat chip" style="--o:72deg">Python</span><span class="sat chip" style="--o:144deg">SQL</span><span class="sat chip" style="--o:216deg">PyQt5</span><span class="sat chip" style="--o:288deg">Kali</span></div></div>
+ <div class="t">
+  <p class="tag rv" style="--d:1" data-scr>SHX@RedTeam:~$ whoami</p>
+  <h1 class="nm rv" style="--d:2" id="name" data-split="SHOHRUX HUDOYNAZAROV"></h1>
+  <p class="sub rv" style="--d:3" data-scr>USTOZ SHOHRUX · SHX_REDTEAM</p>
+  <div class="chips rv" style="--d:4"><span class="chip hot">Najot Ta'lim ustozi</span><span class="chip">Foundation</span><span class="chip">Kiberxavfsizlik</span><span class="chip">Red Team yo'lida</span></div>
+  <p class="term rv" style="--d:5" id="term"></p>
+ </div></div></div></section>
+
+<section class="slide" data-h="185" data-t="Men"><div class="sc">
+ <p class="tag rv">01 <b>/ MEN KIMMAN</b></p>
+ <h2 class="rv" style="--d:1" data-scr>Men haqimda</h2>
+ <p class="big rv" style="--d:2">Kod yozishga <em>qiziqaman</em>. C va Python tillarida bir nechta <em>loyihalar</em> qilganman.</p>
+ <div class="grid g3">
+  <div class="card tilt rv" style="--d:3"><div class="pop"><h3>USTOZ</h3><p>Najot Ta'limda Foundation guruhi ustozi. Noldan o'rgataman:</p>
+   <div class="chips" style="margin-top:12px"><span class="chip">C</span><span class="chip">Python</span><span class="chip">Class · OOP</span><span class="chip">SQL</span><span class="chip">PyQt5</span></div></div></div>
+  <div class="card tilt rv" style="--d:4"><div class="pop"><h3>RED TEAM YO'LIDA</h3><p>Maqsadim: Red Teaming, SOC tahlilchisi yoki InfoSec. Har kuni laboratoriyada mashq qilaman.</p></div></div>
+  <div class="card tilt rv" style="--d:5"><div class="pop"><h3>KONTENT YARATUVCHI</h3>
+   <svg class="cam" viewBox="0 0 200 130" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="40" width="132" height="76" rx="14"/><path d="M146 66l40-22v62l-40-22z"/>
+    <circle cx="58" cy="24" r="17"/><circle cx="106" cy="24" r="17"/>
+    <g class="reel" style="transform-origin:58px 24px"><path d="M58 11v26M45 24h26"/></g><g class="reel" style="transform-origin:106px 24px"><path d="M106 11v26M93 24h26"/></g>
+    <circle cx="82" cy="80" r="25"/><circle cx="82" cy="80" r="14"/><circle class="iris" cx="82" cy="80" r="5" fill="currentColor"/></g>
+    <circle class="rec" cx="128" cy="56" r="5"/></svg>
+   <p>Videografiya: <b style="color:var(--acc)">4 yillik tajriba</b></p></div></div>
+ </div>
+ <div class="card certs tilt rv" style="--d:6" data-tilt="3"><div class="pop"><h3>KIBERXAVFSIZLIK SERTIFIKATLARI</h3><div class="certrow" id="certs"></div></div></div>
+</div></section>
+
+<section class="slide" data-h="215" data-t="Yo'l"><div class="sc">
+ <p class="tag rv">02 <b>/ YO'LIM</b></p>
+ <h2 class="rv" style="--d:1" data-scr>Namangandan Toshkentgacha</h2>
+ <div class="tl">
+  <div class="card tilt rv" style="--d:2"><span class="dot"></span><div class="pop"><p class="when">NAMANGAN</p><h3>Videografiya va montaj</h3><p>Videografiya bilan boshladim. Montajni mustaqil o'rgandim.</p></div></div>
+  <div class="card tilt rv" style="--d:3"><span class="dot"></span><div class="pop"><p class="when">TOSHKENT</p><h3>Foundation</h3><p>Najot Ta'limda dasturlash asoslari: C, Python va SQL.</p></div></div>
+  <div class="card tilt rv" style="--d:4"><span class="dot"></span><div class="pop"><p class="when">USTOZLIK</p><h3>Foundation ustozi</h3><p>Yordamchi ustozdan guruh ustozigacha o'sdim. Foundation talabalariga C, Python va SQL o'rgataman.</p></div></div>
+  <div class="card tilt rv" style="--d:5"><span class="dot"></span><div class="pop"><p class="when">HOZIR</p><h3>Kiberxavfsizlik</h3><p>Red Team, SOC va InfoSec yo'lida: laboratoriya, CTF va sertifikatlar.</p></div></div>
+ </div></div></section>
+
+<section class="slide" data-h="265" data-t="Maqsad"><div class="sc">
+ <p class="tag rv">03 <b>/ MAQSAD</b></p>
+ <h2 class="rv" style="--d:1" data-scr>Qayerga ketyapman</h2>
+ <p class="big rv" style="--d:2">Boshlang'ich darajadan <em>professional</em> xavfsizlik mutaxassisigacha.</p>
+ <div class="grid g3">
+  <div class="card goal tilt rv" style="--d:3"><div class="pop"><p class="ico">RT</p><h3>RED TEAMING</h3><p>Hujumchi ko'zi bilan tizimlarni sinash va zaifliklarni topish.</p></div></div>
+  <div class="card goal tilt rv" style="--d:4"><div class="pop"><p class="ico">SOC</p><h3>SOC TAHLILCHI</h3><p>Hodisalarni kuzatish, loglarni tahlil qilish, hujumni erta aniqlash.</p></div></div>
+  <div class="card goal tilt rv" style="--d:5"><div class="pop"><p class="ico">IS</p><h3>INFOSEC</h3><p>Axborot xavfsizligining umumiy yo'nalishi: himoya va nazorat.</p></div></div>
+ </div></div></section>
+
+<section class="slide" data-h="300" data-t="Texnika"><div class="sc">
+ <p class="tag rv">04 <b>/ TEXNIK STEK</b></p>
+ <h2 class="rv" style="--d:1" data-scr>Bilim va asboblar</h2>
+ <div class="grid g2">
+  <div class="card tilt rv" style="--d:2"><div class="pop"><h3>DASTURLASH</h3><div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">PyQt5</span><span class="chip">HTML / CSS</span><span class="chip">MySQL</span></div></div></div>
+  <div class="card tilt rv" style="--d:3"><div class="pop"><h3>PENTEST</h3><div class="chips"><span class="chip">Burp Suite</span><span class="chip">Nmap</span><span class="chip">Metasploit</span><span class="chip">ffuf</span><span class="chip">Gobuster</span><span class="chip">Hashcat</span><span class="chip">Hydra</span><span class="chip">Wireshark</span><span class="chip">Aircrack-ng</span></div></div></div>
+ </div>
+ <div class="card tilt rv" style="--d:4;margin-top:16px"><div class="pop"><h3>LABORATORIYA</h3>
+  <div class="chips"><span class="chip hot">Kali Linux</span><span class="chip">CSI Linux</span><span class="chip">Metasploitable2</span><span class="chip">Windows 7</span><span class="chip">Windows Server 2016</span><span class="chip">VirtualBox</span><span class="chip">Docker</span><span class="chip">Wazuh</span><span class="chip">Wi-Fi lab</span><span class="chip">HackMyVM</span><span class="chip">TryHackMe</span></div></div></div>
+ <p class="free rv" style="--d:5">Men <b>bepul va open-source</b> vositalarga ustuvorlik beraman.</p>
+</div></section>
+
+<section class="slide" data-h="95" data-t="Amaliyot"><div class="sc">
+ <p class="tag rv">05 <b>/ AMALIYOT</b></p>
+ <h2 class="rv" style="--d:1" data-scr>Mashq qiladigan joylarim</h2>
+ <div class="grid g4">
+  <div class="card plat tilt rv" style="--d:2"><div class="pop"><small>SOC LEVEL 1</small><h3>TryHackMe</h3><p>SOC tahlilchi yo'nalishi bo'yicha kurslar.</p></div></div>
+  <div class="card plat tilt rv" style="--d:3"><div class="pop"><small>WEB SECURITY</small><h3>PortSwigger</h3><p>Web Security Academy: web zaifliklar bo'yicha laboratoriyalar.</p></div></div>
+  <div class="card plat tilt rv" style="--d:4"><div class="pop"><small>VM CTF</small><h3>HackMyVM</h3><p>Virtual mashinalarni buzish: venus, hades.</p></div></div>
+  <div class="card plat tilt rv" style="--d:5"><div class="pop"><small>LINUX</small><h3>OverTheWire</h3><p>Bandit: amaliyot <b class="okb">muvaffaqiyatli yakunlangan</b>.</p></div></div>
+ </div>
+ <div class="chips rv" style="--d:6;margin-top:18px"><span class="chip hot">CTF</span><span class="chip">Najot Ta'lim ilk CTF · 2026</span><span class="chip">Coursera</span></div>
+</div></section>
+
+<section class="slide" data-h="30" data-t="Ustozlik"><div class="sc">
+ <p class="tag rv">06 <b>/ USTOZLIK</b></p>
+ <h2 class="rv" style="--d:1" data-scr>Najot Ta'limda dars beraman</h2>
+ <div class="grid g2" style="align-items:stretch">
+  <div class="card tilt rv" style="--d:2" id="grant"><div class="pop">
+   <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><path d="M28 52l15 15 30-32"/></svg></div>
+   <h3>GRANT O'QUVCHILARNI TAYYORLASH</h3>
+   <p class="big2">Muvaffaqiyatli <em>bitirishlar</em></p>
+   <p>Grant asosida o'qiydigan o'quvchilarni noldan tayyorlayman. Bitirishlar muvaffaqiyatli o'tgan.</p>
+   <div class="path"><span>Noldan boshlash</span><span>Mashq</span><span>Grant imtihoni</span><span class="fin">Bitirish ✓</span></div></div></div>
+  <div class="grid g2 tiles">
+   <div class="card tile tilt rv" style="--d:3"><div class="pop"><div class="glyph">C</div><h3>C TILI</h3><p>printf'dan massiv va saralashgacha</p><pre class="snip" data-tty>printf("Salom, SHX!");</pre></div></div>
+   <div class="card tile tilt rv" style="--d:4"><div class="pop"><div class="glyph">Py</div><h3>PYTHON</h3><p>class, OOP, JSON, fayllar</p><pre class="snip" data-tty>class Talaba:
+  def __init__(self, ism):</pre></div></div>
+   <div class="card tile tilt rv" style="--d:5"><div class="pop"><div class="glyph">SQL</div><h3>SQL</h3><p>MySQL: ma'lumotlar bazasi</p><pre class="snip" data-tty>SELECT ism FROM talabalar;</pre></div></div>
+   <div class="card tile tilt rv" style="--d:6"><div class="pop"><div class="glyph">Qt</div><h3>PYQT5</h3><p>Oynali dasturlar (GUI)</p><pre class="snip" data-tty>app = QApplication(sys.argv)</pre></div></div>
+  </div>
+ </div></div></section>
+
+<section class="slide" data-h="320" data-t="Loyiha"><div class="sc">
+ <p class="tag rv">07 <b>/ LOYIHA</b></p>
+ <h2 class="rv" style="--d:1" data-scr>SHX RedTeam testi</h2>
+ <div class="grid g2">
+  <div class="rv" style="--d:2">
+   <p class="big" style="font-size:clamp(16px,2.4vw,24px)">12 bo'lim, <em>60 ta savol</em>, har biriga tushuntirish. Ovozlar, darajalar va yashil/qizil ekran bilan.</p>
+   <p style="color:var(--mut);margin:0">Web pentest bilimingizni o'yin ko'rinishida sinang. Natijangizni do'stlaringizga yuboring.</p>
+   <span class="mag"><a class="btn" href="https://shx-redteam-334.github.io/shx-redteam/" target="_blank" rel="noopener">TESTNI BOSHLASH →</a></span>
+  </div>
+  <div class="card tilt rv" style="--d:3"><div class="pop"><pre class="tty" data-tty>$ ./shx_redteam_test --start
+[+] bo'limlar yuklandi ........ 12
+[+] savollar ................... 60
+[+] rejim: web pentest
+[+] musiqa va ovozlar .......... ON
+> Savol 1/60: Pentest boshlashdan oldin
+  eng birinchi nima bo'lishi shart?
+[OK] ACCESS GRANTED +100 XP</pre></div></div>
+ </div></div></section>
+
+<section class="slide" data-h="150" data-t="Aloqa"><div class="sc">
+ <p class="tag rv">08 <b>/ BOG'LANISH</b></p>
+ <h2 class="rv" style="--d:1" data-scr>Keling, tanishamiz</h2>
+ <div class="grid g2">
+  <a class="card contact tilt rv" style="--d:2" href="https://t.me/the_cyberlab" target="_blank" rel="noopener"><span><small>TELEGRAM KANAL</small><b>@the_cyberlab</b></span><span class="go">QO'SHILISH →</span></a>
+  <a class="card contact tilt rv" style="--d:3" href="https://t.me/HudoynazarovSHX" target="_blank" rel="noopener"><span><small>TELEGRAM · SHAXSIY</small><b>@HudoynazarovSHX</b></span><span class="go">YOZISH →</span></a>
+  <a class="card contact tilt rv" style="--d:4" href="https://github.com/SHX-REDTEAM-334" target="_blank" rel="noopener"><span><small>GITHUB</small><b>SHX-REDTEAM-334</b></span><span class="go">OCHISH →</span></a>
+  <a class="card contact tilt rv" style="--d:5" href="https://shx-redteam-334.github.io/shx-redteam/" target="_blank" rel="noopener"><span><small>ONLAYN TEST</small><b>SHX RedTeam</b></span><span class="go">BOSHLASH →</span></a>
+ </div>
+ <p class="hint rv" style="--d:6;text-align:center;margin:18px 0 0">Maslahat: <kbd>~</kbd> tugmasini bosing yoki yuqoridagi <kbd>&gt;_</kbd> tugmasi bilan terminalni oching</p>
+ <p class="sign rv" style="--d:7">© <b>SHX_REDTEAM</b> · USTOZ SHOHRUX · NAJOT TA'LIM</p>
+</div></section>
+
+</main>
+<nav class="nav"><button class="nb" id="prev" aria-label="Oldingi slayd">←</button><div class="dots" id="dots"></div><button class="nb" id="next" aria-label="Keyingi slayd">→</button></nav>
+
+<script>
+/* SOZLAMA: rasm fayli (masalan "photo.jpg") ni index.html yoniga qo'ying va nomini yozing */
+/* sertifikatlar ro'yxati: yangisini qo'shish uchun {n:"Nomi",s:"Izoh"} qatorini qo'shing */
+const CONFIG={photo:"",certs:[{n:"Foundations of Cybersecurity",s:"Google · Coursera · 2026"},{n:"Play It Safe: Manage Security Risks",s:"Google · Coursera · 2026"},{n:"EHAX CTF 2026",s:"CTF sertifikati"}]};
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fineMq=matchMedia("(pointer:fine)").matches;
+if(fineMq&&!calm)document.body.classList.add("fine");
+const slides=[...document.querySelectorAll(".slide")];let cur=0,HUE=150;
+$("tot").textContent=slides.length;
+if(CONFIG.photo){const im=new Image();im.alt="Shohrux";im.onload=()=>$("photo").replaceChildren(im);im.src=CONFIG.photo}
+(CONFIG.certs||[]).forEach(c=>{const d=document.createElement("div");d.className="cert tilt";d.dataset.tilt=12;
+ d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span><b></b><small></small></span>';
+ d.querySelector("b").textContent=c.n;d.querySelector("small").textContent=c.s||"Sertifikat";$("certs").append(d)});
+slides.forEach((s,i)=>{const b=document.createElement("button");b.title=s.dataset.t;b.setAttribute("aria-label",s.dataset.t);b.onclick=()=>show(i);$("dots").append(b)});
+
+/* ismni harflarga bo'lish */
+const letters=[];
+document.querySelectorAll("[data-split]").forEach(h=>{h.setAttribute("aria-label",h.dataset.split);
+ h.dataset.split.split(" ").forEach((w,wi)=>{const sp=document.createElement("span");sp.className="w";sp.setAttribute("aria-hidden","true");
+  [...w].forEach(c=>{const i=document.createElement("i");i.textContent=c;sp.append(i);letters.push({el:i,x:0,y:0})});
+  h.append(sp);h.append(" ")})});
+function measure(){letters.forEach(l=>{const r=l.el.getBoundingClientRect();l.x=r.left+r.width/2;l.y=r.top+r.height/2})}
+
+/* matn skramblerlash, yozuv mashinkasi, sanagich */
+function scramble(el){const fin=el.dataset.final||(el.dataset.final=el.textContent);if(calm){el.textContent=fin;return}
+ const ch="01<>/\\{}#$%&@",fr=22;let f=0;clearInterval(el._iv);
+ el._iv=setInterval(()=>{f++;let o="";for(let i=0;i<fin.length;i++)o+=fin[i]===" "?" ":(i<fin.length*f/fr?fin[i]:ch[Math.random()*ch.length|0]);el.textContent=o;if(f>=fr){clearInterval(el._iv);el.textContent=fin}},32)}
+function typeInto(el,text,speed){clearInterval(el._ty);if(calm){el.textContent=text;return}let n=0;el.textContent="";el._ty=setInterval(()=>{el.textContent=text.slice(0,++n);if(n>=text.length)clearInterval(el._ty)},speed)}
+function count(s){s.querySelectorAll("[data-n]").forEach(e=>{const to=+e.dataset.n;clearInterval(e._iv);if(calm){e.textContent=to;return}let v=0;e._iv=setInterval(()=>{v+=Math.max(1,to/28|0);if(v>=to){v=to;clearInterval(e._iv)}e.textContent=v},38)})}
+document.querySelectorAll("[data-tty]").forEach(e=>e.dataset.full=e.textContent);
+
+function show(i){
+ i=Math.max(0,Math.min(slides.length-1,i));
+ slides.forEach((s,k)=>{s.classList.toggle("on",k===i);s.classList.toggle("past",k<i);s.scrollTop=0});
+ cur=i;const s=slides[i];HUE=+s.dataset.h;root.style.setProperty("--h",HUE);
+ [...$("dots").children].forEach((d,k)=>d.classList.toggle("on",k===i));
+ $("cur").textContent=i+1;$("bar").style.width=(i+1)/slides.length*100+"%";
+ $("prev").disabled=i===0;$("next").disabled=i===slides.length-1;
+ s.querySelectorAll("[data-scr]").forEach(e=>setTimeout(()=>scramble(e),250));
+ s.querySelectorAll("[data-tty]").forEach(e=>setTimeout(()=>typeInto(e,e.dataset.full,22),500));
+ if(i===0)setTimeout(()=>typeInto($("term"),"SHX@RedTeam:~$ ./ustoz --yo'nalish foundation,kiberxavfsizlik",36),700);
+ count(s);setTimeout(measure,700);
+ sweep();sfx("slide");
+ if(s.dataset.t==="Ustozlik")setTimeout(()=>{const r=$("grant").getBoundingClientRect();celebrate(r.left+r.width/2,r.top+70)},1000);
+ try{history.replaceState(null,"","#"+(i+1))}catch(e){}
+}
+$("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||!$("tov").hidden)return;
+ if(["ArrowRight","PageDown"].includes(e.key)||(e.key===" "&&document.activeElement===document.body)){e.preventDefault();show(cur+1)}
+ else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();show(cur-1)}
+ else if(e.key==="Home")show(0);else if(e.key==="End")show(slides.length-1)});
+let x0=null,y0=0;
+addEventListener("touchstart",e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)show(cur+(dx<0?1:-1))});
+
+/* ---------- sichqoncha ---------- */
+let mx=innerWidth/2,my=innerHeight/2,sx=mx,sy=my,moved=false;
+const sparks=[],waves=[];
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;moved=true;
+ if(!calm&&sparks.length<140)for(let k=0;k<2;k++)sparks.push({x:mx,y:my,vx:(Math.random()-.5)*2.4,vy:(Math.random()-.5)*2.4-.3,l:1});
+ const t=e.target.closest&&e.target.closest("a,button,.card,.chip");$("ring").classList.toggle("big",!!t)});
+addEventListener("pointerdown",e=>{waves.push({x:e.clientX,y:e.clientY,r:0});$("ring").classList.add("dn")});
+addEventListener("pointerup",()=>$("ring").classList.remove("dn"));
+document.querySelectorAll(".tilt").forEach(el=>{const mx_=+el.dataset.tilt||9;
+ el.addEventListener("pointermove",e=>{if(calm||e.pointerType==="touch")return;const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+  el.style.setProperty("--ry",((px-.5)*mx_*2).toFixed(2)+"deg");el.style.setProperty("--rx",((.5-py)*mx_*2).toFixed(2)+"deg");
+  el.style.setProperty("--mx",(px*100).toFixed(1)+"%");el.style.setProperty("--my",(py*100).toFixed(1)+"%")});
+ el.addEventListener("pointerleave",()=>{el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg")})});
+const mags=[...document.querySelectorAll(".mag")];
+addEventListener("pointermove",()=>{if(calm)return;mags.forEach(m=>{const r=m.getBoundingClientRect(),dx=mx-(r.left+r.width/2),dy=my-(r.top+r.height/2),d=Math.hypot(dx,dy);
+ m.style.transform=d<130?`translate(${dx*.28}px,${dy*.28}px)`:""})});
+const pars=[...document.querySelectorAll("[data-par]")];
+
+/* ---------- fon: zarrachalar, to'r, uchqunlar ---------- */
+const cv=$("bg"),x=cv.getContext("2d");let W,H,P,off=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+ P=Array.from({length:Math.min(90,W/13|0)},()=>{const bx=(Math.random()-.5)*.6,by=(Math.random()-.5)*.6;return{x:Math.random()*W,y:Math.random()*H,vx:bx,vy:by,bx,by}});measure()}
+function frame(){
+ sx+=(mx-sx)*.16;sy+=(my-sy)*.16;
+ const nx=sx/W-.5,ny=sy/H-.5;
+ root.style.setProperty("--cx",sx+"px");root.style.setProperty("--cy",sy+"px");
+ $("dot").style.transform=`translate(${mx}px,${my}px)`;$("ring").style.transform=`translate(${sx}px,${sy}px)`;
+ $("mark").style.transform=`translate(${-nx*40}px,${-ny*30}px)`;
+ pars.forEach(p=>{const d=+p.dataset.par;p.style.transform=`translate(${nx*d}px,${ny*d}px)`});
+ if(cur===0&&moved&&!calm)letters.forEach(l=>{const d=Math.hypot(l.x-mx,l.y-my),k=Math.max(0,1-d/170);l.el.style.setProperty("--k",k.toFixed(3))});
+ const col=a=>`hsla(${HUE},100%,60%,${a})`;
+ x.clearRect(0,0,W,H);
+ const top=H*.6,vx=W/2+nx*W*.18;off=(off+.012)%1;x.lineWidth=1;
+ for(let k=0;k<14;k++){const d=(k+off)/14,y=top+(H-top)*d*d;x.strokeStyle=col(.05+d*.22);x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+ for(let k=-14;k<=14;k++){x.strokeStyle=col(.13);x.beginPath();x.moveTo(vx+k*22,top);x.lineTo(W/2+k*W*.16,H);x.stroke()}
+ for(let w=waves.length-1;w>=0;w--){const v=waves[w];v.r+=11;if(v.r>Math.hypot(W,H)*.6){waves.splice(w,1);continue}
+  x.strokeStyle=col(Math.max(0,.6-v.r/900));x.lineWidth=2;x.beginPath();x.arc(v.x,v.y,v.r,0,6.283);x.stroke()}
+ x.lineWidth=1;
+ P.forEach((p,i)=>{
+  if(!calm){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(moved&&d<150&&d>1){const f=(1-d/150)*.9;p.vx+=dx/d*f;p.vy+=dy/d*f}
+   waves.forEach(v=>{const dx2=p.x-v.x,dy2=p.y-v.y,d2=Math.hypot(dx2,dy2);if(Math.abs(d2-v.r)<24&&d2>1){p.vx+=dx2/d2*2.2;p.vy+=dy2/d2*2.2}})}
+  p.vx=p.vx*.96+p.bx*.04;p.vy=p.vy*.96+p.by*.04;
+  p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;
+  x.fillStyle=col(.75);x.fillRect(p.x,p.y,2.2,2.2);
+  for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<110){x.strokeStyle=col(.2*(1-d/110));x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+  if(moved&&fineMq){const d=Math.hypot(p.x-sx,p.y-sy);if(d<190){x.strokeStyle=col(.5*(1-d/190));x.beginPath();x.moveTo(p.x,p.y);x.lineTo(sx,sy);x.stroke()}}});
+ for(let s=sparks.length-1;s>=0;s--){const p=sparks[s];p.x+=p.vx;p.y+=p.vy;p.l-=.03;if(p.l<=0){sparks.splice(s,1);continue}
+  x.fillStyle=`hsla(${HUE+40},100%,70%,${p.l})`;x.fillRect(p.x,p.y,2.4*p.l+1,2.4*p.l+1)}
+ requestAnimationFrame(frame)}
+
+/* ---------- ovoz ---------- */
+let ac=null,mute=false,gesture=false;
+try{mute=localStorage.getItem("shx-mute")==="1"}catch(e){}
+function au(){if(ac){if(ac.state==="suspended")ac.resume();return ac}try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return ac}
+function tn(f,t,d,type,v,to){const a=au();if(!a)return;const o=a.createOscillator(),g=a.createGain(),at=a.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,at);if(to)o.frequency.exponentialRampToValueAtTime(to,at+d);
+ g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(v,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(a.destination);o.start(at);o.stop(at+d+.05)}
+function sfx(n){if(mute||!gesture||calm)return;
+ if(n==="slide"){tn(300,0,.22,"sawtooth",.035,1400);tn(880,.06,.14,"sine",.05,1320)}
+ else if(n==="key")tn(1300,0,.03,"square",.015);
+ else if(n==="open"){tn(220,0,.18,"square",.04,880);tn(1100,.1,.12,"sine",.05)}
+ else if(n==="win"){[523,659,784,1047].forEach((f,i)=>tn(f,i*.08,.3,"triangle",.08))}}
+function snd(){$("sbtn").textContent=mute?"🔇 OVOZ":"🔊 OVOZ";$("sbtn").setAttribute("aria-pressed",!mute)}
+$("sbtn").onclick=()=>{mute=!mute;try{localStorage.setItem("shx-mute",mute?"1":"0")}catch(e){}snd();gesture=true;sfx("open")};snd();
+["pointerdown","keydown"].forEach(ev=>addEventListener(ev,()=>{gesture=true},{once:true}));
+
+/* ---------- slaydlar orasidagi nur chizig'i va quvonch uchqunlari ---------- */
+function sweep(){if(calm)return;const d=document.createElement("div");d.className="sweep";document.body.append(d);setTimeout(()=>d.remove(),700)}
+function celebrate(cx,cy){if(calm)return;sfx("win");for(let k=0;k<110;k++){const a=Math.random()*6.283,v=2+Math.random()*7;sparks.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1.4})}}
+
+/* ---------- terminal ---------- */
+const tov=$("tov"),tout=$("tout"),tin=$("tcmd"),hist=[];let hi=0;
+function pr(t,c){const d=document.createElement("div");if(c)d.className=c;d.textContent=t;tout.append(d);tout.scrollTop=tout.scrollHeight}
+function openT(){tov.hidden=false;sfx("open");if(!tout.children.length){pr("SHX_REDTEAM terminal. Buyruqlar ro'yxati: help","hi")}setTimeout(()=>tin.focus(),30)}
+function closeT(){tov.hidden=true;tin.blur()}
+$("tbtn").onclick=openT;$("tx").onclick=closeT;tov.addEventListener("pointerdown",e=>{if(e.target===tov)closeT()});
+const contact=["Telegram kanal : t.me/the_cyberlab","Telegram       : t.me/HudoynazarovSHX","GitHub         : github.com/SHX-REDTEAM-334","Online test    : shx-redteam-334.github.io/shx-redteam"];
+const CMD={
+ help:()=>["whoami   : men kimman","skills   : bilimlarim","labs     : laboratoriyam","certs    : sertifikatlar","contact  : aloqa","ls       : fayllar","goto <n> : n-slaydga o'tish (1-"+slides.length+")","test     : online test havolasi","clear    : tozalash","exit     : yopish"],
+ whoami:()=>["Shohrux Hudoynazarov (SHX)","Najot Ta'lim ustozi | Foundation | Red Team yo'lida"],
+ skills:()=>["C | C++ | Python (class, OOP) | SQL | PyQt5 | HTML/CSS"],
+ labs:()=>["Kali Linux | CSI Linux | Metasploitable2 | Windows 7 | Windows Server 2016","VirtualBox | Docker | Wazuh | HackMyVM | TryHackMe"],
+ certs:()=>(CONFIG.certs||[]).length?CONFIG.certs.map(c=>"* "+c.n+" ("+(c.s||"sertifikat")+")"):["Ro'yxat bo'sh"],
+ contact:()=>contact,ls:()=>["slaydlar/  sertifikatlar/  laboratoriya/  contact.txt"],
+ test:()=>["https://shx-redteam-334.github.io/shx-redteam/"],
+ clear:()=>{tout.replaceChildren();return[]},exit:()=>{closeT();return[]}};
+function run(line){const t=line.trim();if(!t)return;pr("SHX@RedTeam:~$ "+t,"cmd");hist.push(t);hi=hist.length;
+ const [c,...a]=t.split(/\s+/),k=c.toLowerCase();
+ if(k==="cat"&&a[0]==="contact.txt")return CMD.contact().forEach(l=>pr(l));
+ if(k==="goto"){const n=parseInt(a[0]);if(n>=1&&n<=slides.length){pr("-> "+n+"-slayd","hi");closeT();show(n-1)}else pr("Raqam 1 dan "+slides.length+" gacha bo'lsin","err");return}
+ if(k==="sudo")return pr("sudo? Avval yozma ruxsat (scope) hujjatini ko'rsating :)","err");
+ if(t.startsWith("rm "))return pr("Yaxshi urinish. Bu yerda faqat o'quv muhit :)","err");
+ if(CMD[k])CMD[k]().forEach(l=>pr(l));else pr(c+": buyruq topilmadi. 'help' deb yozing","err")}
+tin.addEventListener("keydown",e=>{sfx("key");
+ if(e.key==="Enter"){run(tin.value);tin.value=""}
+ else if(e.key==="ArrowUp"&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);tin.value=hist[hi]||""}
+ else if(e.key==="ArrowDown"){e.preventDefault();hi=Math.min(hist.length,hi+1);tin.value=hist[hi]||""}});
+addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!tov.hidden){closeT();return}
+ if((e.key==="`"||e.key==="~")&&tov.hidden&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openT()}});
+
+/* ---------- boshlang'ich yuklanish ekrani ---------- */
+function boot(done){
+ const el=$("boot");let skip=calm;try{if(sessionStorage.getItem("shx-boot"))skip=true;sessionStorage.setItem("shx-boot","1")}catch(e){}
+ if(skip){el.remove();done();return}
+ const lines=["[ SHX_REDTEAM ] tizim yuklanmoqda...","[+] profil ......... Shohrux Hudoynazarov","[+] modullar ....... C | Python | SQL | PyQt5","[+] laboratoriya ... Kali | CSI | Metasploitable2","[+] ACCESS GRANTED"];
+ const txt=lines.join("\n");let n=0,fin=false;
+ function end(){if(fin)return;fin=true;clearInterval(iv);$("bb").style.width="100%";el.classList.add("off");setTimeout(()=>el.remove(),600);done()}
+ const iv=setInterval(()=>{n+=3;$("bootlog").textContent=txt.slice(0,n);$("bb").style.width=Math.min(100,n/txt.length*100)+"%";if(n>=txt.length)setTimeout(end,350)},22);
+ el.addEventListener("pointerdown",end);addEventListener("keydown",end,{once:true});
+}
+size();addEventListener("resize",size);
+if(calm){moved=false;frame()}else frame();
+boot(()=>show(Math.max(0,(parseInt(location.hash.slice(1))||1)-1)));
+</script>
+</body>
+</html>
